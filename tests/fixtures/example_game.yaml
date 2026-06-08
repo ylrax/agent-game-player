@@ -1,0 +1,29 @@
+# Plantilla de ejemplo para los tests de contrato de la Fase 1 (espejo de §9).
+# No es la config real de un juego (esa llega en configs/ en la Fase 8).
+game:
+  name: "Juego de prueba"
+  description: "Puzzle de ejemplo en cuadricula."
+  objective: "Alcanzar el estado objetivo."
+  mechanics:
+    - "Las flechas mueven las fichas."
+    - "Dos fichas iguales se fusionan."
+  rules:
+    - "Tras cada movimiento aparece una ficha nueva."
+  win_condition: "Aparece la ficha objetivo."
+  lose_condition: "Tablero lleno sin movimientos."
+
+capture:
+  region: { left: 700, top: 300, width: 500, height: 500 }
+  grid: { cols: 8, rows: 8 }
+  interval_s: 1.5
+
+llm:
+  provider: lmstudio
+  model: "gemma-3-12b"
+  base_url: "http://localhost:1234/v1"
+  temperature: 0.2
+
+run:
+  mode: auto
+  max_steps: 300
+  stuck_threshold: 4

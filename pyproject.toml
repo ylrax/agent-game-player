@@ -1,10 +1,41 @@
 [project]
-name = "template-proy-python"
+name = "agent-game-player"
 version = "0.1.0"
-description = "Add your description here"
+description = "Auto player system with agents and visualization for testing"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
+    "fastapi>=0.136.3",
+    "google-genai>=2.8.0",
+    "httpx>=0.28.1",
     "ipykernel>=7.2.0",
+    "langgraph>=1.2.4",
+    "langgraph-checkpoint>=4.1.1",
+    "mss>=10.2.0",
+    "openai>=2.41.0",
+    "pillow>=12.2.0",
+    "pyautogui>=0.9.54",
+    "pydantic>=2",
     "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "streamlit>=1.58.0",
+    "uvicorn[standard]>=0.49.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+    "respx>=0.23.1",
+]
+
+[tool.uv]
+# Forzar el Python del sistema (3.11): los builds de python-build-standalone que
+# instala uv para 3.13/3.14 empaquetan una OpenSSL 3.5.5 defectuosa en Windows
+# (aborta con "no OPENSSL_Applink" al crear cualquier SSLContext). El intérprete
+# del sistema trae OpenSSL bien resuelta. Ver nota en CLAUDE.md.
+python-preference = "only-system"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

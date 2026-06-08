@@ -1,0 +1,40 @@
+# Configuración real del juego 2048 (Fase 8 — integración end-to-end, §9).
+#
+# El bloque `game` se inyecta en el *system prompt*; `capture`/`llm`/`run`
+# configuran captura, ejecutor, fábrica de LLM y grafo. Editable desde Streamlit
+# entre sesiones (envía a /session/start).
+#
+# AJUSTA `capture.region` a la posición real del tablero en TU pantalla: son
+# píxeles absolutos (left, top, width, height) del recorte fijo que se captura.
+# Los valores de abajo asumen un navegador con el tablero hacia el centro; mídelos
+# con una captura previa si no coinciden.
+#
+# Cambiar de proveedor (lmstudio <-> gemini) es SOLO editar el bloque `llm`.
+
+game:
+  name: "2048"
+  description: "Puzzle en cuadricula 4x4; fichas con potencias de 2."
+  objective: "Combinar fichas hasta alcanzar la ficha 2048."
+  mechanics:
+    - " 4 flechas de direccion del teclado mueven todas las fichas en esa direccion por la cuadricula"
+    - "Dos fichas iguales adyacentes se fusionan en una del doble."
+  rules:
+    - "Tras cada movimiento aparece una ficha nueva (2 o 4)."
+  win_condition: "Aparece una ficha 2048."
+  lose_condition: "Tablero lleno sin fusiones posibles."
+
+capture:
+  region: { left: 420, top: 350, width: 400, height: 400 }
+  grid: { cols: 8, rows: 8 } # ayuda visual de grounding
+  interval_s: 1.5
+
+llm:
+  provider: lmstudio # lmstudio | gemini
+  model: "google/gemma-4-12b-qat"
+  base_url: "http://localhost:1234/v1"
+  temperature: 0.6
+
+run:
+  mode: step # auto | step
+  max_steps: 300
+  stuck_threshold: 4
